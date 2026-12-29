@@ -11,13 +11,9 @@ int main() {
   std::cout << nameAlias << std::endl;
   std::cout << "---" << std::endl;
 
-  *namePtr =
-      "Faseeh Zaman F S"; // equivalent to name =
-                          // "Fas..."
+  *namePtr = "Faseeh Zaman F S"; // equivalent to name = "Fas..."
 
   std::cout << name << std::endl;
   std::cout << *namePtr << std::endl;
-  std::cout
-      << nameAlias
-      << std::endl; // equivalent to just `name`
+  std::cout << nameAlias << std::endl; // equivalent to just `name`
 }
