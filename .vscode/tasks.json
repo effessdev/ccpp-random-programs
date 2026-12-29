@@ -2,12 +2,12 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Compile and run active C file",
+      "label": "Compile and run active C/C++ file",
       "type": "process",
       "command": "bash",
       "args": [
         "-c",
-        "if [[ \"${file}\" != *.c ]]; then echo '✖ Not a C file: ${fileBasename}. Open a .c file and press Ctrl+Shift+B again.'; exit 0; else gcc -g -Wall \"${file}\" -o \"${fileDirname}/${fileBasenameNoExtension}\" && \"${fileDirname}/${fileBasenameNoExtension}\"; fi"
+        "if [[ \"${file}\" == *.c ]]; then gcc -g -Wall \"${file}\" -o \"${fileDirname}/${fileBasenameNoExtension}\" && \"${fileDirname}/${fileBasenameNoExtension}\"; elif [[ \"${file}\" == *.cpp ]]; then g++ -g -Wall \"${file}\" -o \"${fileDirname}/${fileBasenameNoExtension}\" && \"${fileDirname}/${fileBasenameNoExtension}\"; else echo '✖ Not a C/C++ file: ${fileBasename}. Open a .c or .cpp file and press Ctrl+Shift+B again.'; exit 0; fi"
       ],
       "windows": {
         "command": "powershell.exe",
@@ -16,7 +16,7 @@
           "-ExecutionPolicy",
           "Bypass",
           "-Command",
-          "if (\"${file}\" -notmatch \"\\.c$\") { Write-Host \"✖ Not a C file: ${fileBasename}. Open a .c file and press Ctrl+Shift+B again.\"; exit 0 } else { gcc -g -Wall \"${file}\" -o \"${fileDirname}/${fileBasenameNoExtension}\"; if ($LASTEXITCODE -eq 0) { & \"${fileDirname}/${fileBasenameNoExtension}.exe\" } }"
+          "if (\"${file}\" -match \"\\.c$\") { gcc -g -Wall \"${file}\" -o \"${fileDirname}/${fileBasenameNoExtension}\"; if ($LASTEXITCODE -eq 0) { & \"${fileDirname}/${fileBasenameNoExtension}.exe\" } } elseif (\"${file}\" -match \"\\.cpp$\") { g++ -g -Wall \"${file}\" -o \"${fileDirname}/${fileBasenameNoExtension}\"; if ($LASTEXITCODE -eq 0) { & \"${fileDirname}/${fileBasenameNoExtension}.exe\" } } else { Write-Host \"✖ Not a C/C++ file: ${fileBasename}. Open a .c or .cpp file and press Ctrl+Shift+B again.\"; exit 0 }"
         ]
       },
       "options": {
