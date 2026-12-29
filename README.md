@@ -1,4 +1,4 @@
-# C/C++ essentials
+# C/C++ random programs
 
 **Tip:** If you are on VS Code, press `Ctrl + Shift + B` to compile and run the current open C file.
 
